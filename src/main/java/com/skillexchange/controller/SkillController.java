@@ -2,37 +2,34 @@ package com.skillexchange.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import java.util.List;
 
 import com.skillexchange.model.Skill;
 import com.skillexchange.repository.SkillRepository;
 
+@CrossOrigin(origins = "*")
 @RestController
-@CrossOrigin("*")
 @RequestMapping("/skills")
 public class SkillController {
 
     @Autowired
     private SkillRepository repo;
 
-    // ✅ Add Skill manually
     @PostMapping("/add")
     public Skill addSkill(@RequestBody Skill skill) {
         return repo.save(skill);
     }
 
-    // ✅ Get all skills
     @GetMapping("/all")
     public List<Skill> getAllSkills() {
         return repo.findAll();
     }
 
-    // 🔥 AUTO ADD DEFAULT SKILLS
     @GetMapping("/add-default")
     public String addDefaultSkills() {
 
-        // Clear old data (optional)
         repo.deleteAll();
 
         Skill s1 = new Skill();
