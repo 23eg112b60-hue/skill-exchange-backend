@@ -1,11 +1,17 @@
-FROM maven:3.9.6-eclipse-temurin-17
+FROM maven:3.9.6-eclipse-temurin-17 AS build
 
 WORKDIR /app
 
 COPY . .
 
-RUN mvn clean install -DskipTests
+RUN mvn clean package -DskipTests
 
-EXPOSE 8080
+FROM eclipse-temurin:17-jdk
 
-CMD ["java", "-jar", "target/skill-exchange-backend-1-0.0.1-SNAPSHOT.jar"]
+WORKDIR /app
+
+COPY --from=build /app/target/*.jar app.jar
+
+EXPOSE 10000
+
+CMD ["java", "-jar", "app.jar"]
